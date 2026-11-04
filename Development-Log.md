@@ -10,6 +10,15 @@ first milestone to create the datamodel, schema and fastapi connection to the da
 commited oct 27, 2026
 link:
 commit: 
+
+----
+run test in tests folder for validation python -m pytest
+need to set the JWT_SECRET environment variable in the terminal session before launching Uvicorn.
+on powershell
+$env:JWT_SECRET="super-secret-key-that-is-at-least-32-characters-long"
+uvicorn main:app --reload
+then do different test on http://127.0.0.1:8000/docs
+on the browser, make sure to authorice with token to be able to navigate to other functions such as post or comment for a specific user, once ready to test another user, then log out, and register or log in with another user and authorize again
 ## Decisions
 
 ## Problems
