@@ -20,7 +20,7 @@ class PostResponse(BaseModel):
     status: str
     likes: int
     dislikes: int
-    comments: List[CommentResponse] = []
+    comments: List["CommentResponse"] = []
 
     model_config = ConfigDict(from_attributes=True)    
 
@@ -66,3 +66,4 @@ class ReactionCreate(BaseModel):
     value: str  # "like" or "dislike"
 
 
+PostResponse.model_rebuild()
