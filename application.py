@@ -18,6 +18,6 @@ def create_app(db_engine=engine):
 
     @app.get("/")
     def home():
-        return {"message": "Piazza API is running"}
+        return {"message": "Piazza API V2 is running"}
 
     return app
