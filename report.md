@@ -64,7 +64,7 @@
 
 ### **Piazza Diagram**
 
-(../appendix/assets/piazzadiagram.png)
+(../appendix/assets/piazzadiagram.PNG)
 
 
 
@@ -172,11 +172,11 @@
 
 **Docker image console evidence**
 
-![Docker Evidence](../appendix/assets/milestone4.15.png)
+![Docker Evidence](../appendix/assets/milestone4.15.PNG)
 
 **Docker tag image evidence**
 
-![Docker Image Evidence](../appendix/assets/Docker.png)
+![Docker Image Evidence](../appendix/assets/Docker.PNG)
 
 
 

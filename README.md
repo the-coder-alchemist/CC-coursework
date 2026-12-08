@@ -393,9 +393,9 @@ docker image inspect "$PUBLISHED_IMAGE" \
 
 **Docker Image Reference Evidence**
 
-![Docker Evidence](appendix/assets/milestone4.15.png)
+![Docker Evidence](../appendix/assets/milestone4.15.PNG)
 
-![Docker Image Evidence](appendix/assets/Docker.png)
+![Docker Image Evidence](../appendix/assets/Docker.PNG)
 
 
 ### Kubernetes Deployment and Cleanup Instruction
