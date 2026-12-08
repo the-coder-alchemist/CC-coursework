@@ -7,7 +7,7 @@
 >
 >Full submitted commit SHA: 
 >
->**Github Repository Link:** https://github.com/the-coder-alchemist/CC-coursework  
+>**Github Repository Link:** [Piazza API](https://github.com/the-coder-alchemist/CC-coursework/)  
 
 
 
@@ -23,7 +23,7 @@
 [The command to run all tests with pytest](#the-command-to-run-all-tests-with-pytest)  
 [Required configuration variables and SQLite database location](#required-configuration-variables-and-sqlite-database-location)  
 [Commands to run the application locally and access its API documentation](#commands-to-run-the-application-locally-and-access-its-API-documentation)  
-[Docker build run instructions and the versioned Docker Hub image reference](#docker-build-run-instructions-and-the-versioned-docker-hub-image-reference)
+[Docker build run instructions and the versioned Docker Hub image reference](#docker-build-run-instructions-and-the-versioned-docker-hub-image-reference)  
 [Kubernetes Deployment and Cleanup Instruction](#kubernetes-deployment-and-cleanup-instruction)  
 
 ---
@@ -38,7 +38,7 @@ CC-coursework/
 │   │   ├── Docker.png
 │   │   ├── Milestone4.9.png
 │   │   └── Milestone5.1.png
-├── assignement/
+├── assignment/
 │   ├── 02-application-requirements.md
 │   ├── 03-testing-and-deployment.md
 │   ├── 04-report-marking-and-submission.md
@@ -79,7 +79,7 @@ CC-coursework/
 * **Framework & Validation:** Python 3.14, FastAPI, Pydantic 
 * **Data Persistence:** SQLAlchemy, SQLite
 * **Authentication:** JWT Bearer tokens
-* **Testing:** (`pytest`/`TestClient`)
+* **Testing:** (pytest/TestClient)
 * **Containerisation & Orchestration:** Docker, Docker Hub, Google Kubernetes Engine (GKE)
 
 
@@ -88,7 +88,7 @@ CC-coursework/
 * Python
 * Docker (for container builds)
 * Kubernetes (for Load Balancer)
-* `kubectl` and `gcloud` CLI (for GKE deployment)
+* kubectl and gcloud CLI (for GKE deployment)
 
 
 ### Installing dependencies
@@ -393,9 +393,9 @@ docker image inspect "$PUBLISHED_IMAGE" \
 
 **Docker Image Reference Evidence**
 
-![Docker Evidence](../appendix/assets/milestone4.15.png)
+![Docker Evidence](appendix/assets/milestone4.15.png)
 
-![Docker Image Evidence](../appendix/assets/Docker.png)
+![Docker Image Evidence](appendix/assets/Docker.png)
 
 
 ### Kubernetes Deployment and Cleanup Instruction
