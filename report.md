@@ -7,7 +7,7 @@
 >
 >Full submitted commit SHA: 
 >
->**Github Repository Link:** https://github.com/the-coder-alchemist/CC-coursework
+>**Github Repository Link:** [Piazza API](https://github.com/the-coder-alchemist/CC-coursework/)
 
 
 **Piazza API** is a RESTful discussion platform backend where authenticated users publish time-limited posts by topic (**Politics**, **Health**, **Sport**, **Tech**), react (`like`/`dislike`), and comment. Expired posts remain readable while rejecting new interactions. 
@@ -134,21 +134,12 @@
 
 ### Results
 
-tests/test_auth.py::test_hash_password PASSED                                                                                       [  9%]
-tests/test_auth.py::test_registration_login_and_profile PASSED                                                                      [ 18%]
-tests/test_auth.py::test_bad_login[body0] PASSED                                                                                    [ 27%]
-tests/test_auth.py::test_bad_login[body1] PASSED                                                                                    [ 36%]
-tests/test_auth.py::test_invalid_registration PASSED                                                                                [ 45%]
-tests/test_auth.py::test_reject_token[missing] PASSED                                                                               [ 54%]
-tests/test_auth.py::test_reject_token[invalid] PASSED                                                                               [ 63%]
-tests/test_auth.py::test_reject_token[expired] PASSED                                                                               [ 72%]
-tests/test_auth.py::test_reject_token[no-expiry] PASSED                                                                             [ 81%]
-tests/test_auth.py::test_reject_token[unknown-user] PASSED                                                                          [ 90%]
-tests/test_auth.py::test_reject_token[bad-signature] PASSED  
+| Test Suite | Passed | Failed | Skipped | Included Test Items & Focus |
+| :--- | :---: | :---: | :---: | :--- |
+| Unit / Auth & Token Checks (`tests/test_auth.py`) | 11 | 0 | 0 | `test_hash_password` (1); `test_registration_login_and_profile` (1); `test_bad_login` (2); `test_invalid_registration` (1); `test_reject_token` (6: `missing`, `invalid`, `expired`, `no-expiry`, `unknown-user`, `bad-signature`) |
+| Piazza API & Workflow Tests (`tests/test_piazza.py`) | 3 | 0 | 0 | `test_tc01_to_tc20_piazza_end_to_end` (1); `test_edge_cases_and_validation` (1); `test_reaction_switching_and_repeating` (1) |
+| **Total** | **14** | **0** | **0** | All 14 test items passed via `python -m pytest` on `2026-12-08` at [Github Commit](https://github.com/the-coder-alchemist/CC-coursework/commit/9e2757556b25821ebb6d3ffbf5dcf6942d9a4f72/) |
 
-tests/test_piazza.py::test_tc01_to_tc20_piazza_end_to_end PASSED                                                                    [ 33%]
-tests/test_piazza.py::test_edge_cases_and_validation PASSED                                                                         [ 66%]
-tests/test_piazza.py::test_reaction_switching_and_repeating PASSED                                                                  [100%]
 
 ### Limitations
 
@@ -181,11 +172,14 @@ tests/test_piazza.py::test_reaction_switching_and_repeating PASSED              
 
 **Docker image console evidence**
 
-(../appendix/assets/milestone4.15.png)
+![Docker Evidence](../appendix/assets/milestone4.15.png)
 
 **Docker tag image evidence**
 
-(../appendix/assets/Docker.png)
+![Docker Image Evidence](../appendix/assets/Docker.png)
+
+
+
 
 
 ## **5.Kubernetes Deployment**

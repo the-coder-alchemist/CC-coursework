@@ -7,7 +7,8 @@
 >
 >Full submitted commit SHA: 
 >
->**Github Repository Link:** https://github.com/the-coder-alchemist/CC-coursework
+>**Github Repository Link:** https://github.com/the-coder-alchemist/CC-coursework  
+
 
 
 **Piazza API** is a RESTful discussion platform backend where authenticated users publish time-limited posts by topic (**Politics**, **Health**, **Sport**, **Tech**), react (`like`/`dislike`), and comment. Expired posts remain readable while rejecting new interactions. 
@@ -15,15 +16,15 @@
 
 ## README Content Navigation
 
-[Folder structure](folder-structure)
-[Main Technologies used](#main-technologies-used)
-[Prerequisites](#prerequisites)
-[Install dependencies](#nstalling-dependencies)
-[The command to run all tests with pytest](#the-command-to-run-all-tests-with-pytest)
-[Required configuration variables and SQLite database location](#required-configuration-variables-and-sqlite-database-location)
-[Commands to run the application locally and access its API documentation](#commands-to-run-the-application-locally-and-access-its-API-documentation)
-[missing still for docker]
-[Kubernetes Deployment and Cleanup Instruction](#kubernetes-deployment-and-cleanup-instruction)
+
+[Main Technologies used](#main-technologies-used)  
+[Prerequisites](#prerequisites)  
+[Install dependencies](#installing-dependencies)  
+[The command to run all tests with pytest](#the-command-to-run-all-tests-with-pytest)  
+[Required configuration variables and SQLite database location](#required-configuration-variables-and-sqlite-database-location)  
+[Commands to run the application locally and access its API documentation](#commands-to-run-the-application-locally-and-access-its-API-documentation)  
+[Docker build run instructions and the versioned Docker Hub image reference](#docker-build-run-instructions-and-the-versioned-docker-hub-image-reference)
+[Kubernetes Deployment and Cleanup Instruction](#kubernetes-deployment-and-cleanup-instruction)  
 
 ---
 
@@ -33,14 +34,10 @@
 ```text
 CC-coursework/
 ├── appendix/
-│   ├── assets/
+│   └── assets/
 │   │   ├── Docker.png
-│   │   └── Milestone4.1.png
-│   ├── Development-Log.md
-│   ├── evidence.md
-│   ├── implementation-instruction.md
-│   ├── phase-05.md
-│   └── phase-10.md
+│   │   ├── Milestone4.9.png
+│   │   └── Milestone5.1.png
 ├── assignement/
 │   ├── 02-application-requirements.md
 │   ├── 03-testing-and-deployment.md
@@ -98,7 +95,7 @@ CC-coursework/
 
 1. Clone the Github repository.
 
-On your computer, open a new, **fresh VS Code** window and a terminal and navigate to a folder, for example `cd Documents`.
+On your computer, open a new, **fresh VS Code** window and a terminal and navigate to a folder.
 
 Then run:
 
@@ -148,13 +145,13 @@ python -m pytest -q
 ```
 
 
-6. To run a specific test for the authorisation and view the description of the test. 
+6. To run a specific test for the authorisation and view the label of the test. 
 
 ```bash
 python -m pytest tests/test_auth.py -v
 ```
 
-7. To run a specific test for the posts validation and view the description of the test. 
+7. To run a specific test for the posts validation and view the label of the test. 
 
 ```bash
 python -m pytest tests/test_piazza.py -v
@@ -247,37 +244,37 @@ You should see the logged-in user's profile.
 19. Key endpoints for request fields and response fields examples are available through FastAPI. To stop local server running through uvicorn, click Control C. 
 
 
-### Docker build/run instructions and the versioned Docker Hub image reference
+### Docker build run instructions and the versioned Docker Hub image reference
 
 Create a project and a virtual machine in the google cloud environment. Take note of the project id as this may differ from the project name. Start the VM and connect using SSH. Authorize the terminal to open.
 
 20. Check the selected project.
 
-bash```
+```bash
 gcloud config get-value project
 ```
 
 21. Replace YOUR_PROJECT_ID below with your actual project ID. Run this command in Cloud Shell.
 
-bash```
+```bash
 gcloud compute ssh vm-name --zone=us-central1-a --project=YOUR_PROJECT_ID
 ```
 
 22. First connection only — create the lab user.
 
-bash```
+```bash
 sudo adduser student
 ```
 
 23. Grant administrator access.
 
-bash```
+```bash
 sudo usermod -aG sudo student
 ```
 
 24. Switch to the lab user and verify.
 
-bash```
+```bash
 su - student
 ```
 
@@ -290,7 +287,7 @@ cd piazza-app
 
 26. Install and start Docker.
 
-bash```
+```bash
 sudo apt update
 sudo apt install docker.io
 sudo systemctl enable --now docker
@@ -301,20 +298,20 @@ docker ps
 
 27. Give your lab user access.
 
-bash```
+```bash
 sudo usermod -aG docker "$USER"
 ```
 
 28. Build the docker image.
 
-bash```
+```bash
 docker build -t piazza-api:3 .
 ```
 
 
 29. Test storage without volume.
 
-bash```
+```bash
 docker run -d --name piazza-api -p 80:8000 --env-file .env piazza-api:3
 dockers ps -a
 docker logs piazza-api
@@ -324,7 +321,7 @@ docker inspect piazza-api --format '{{json .Mounts}}
 
 30. Create volume storage and create post in the browser using the external IP address while uvicorn is running.
 
-bash```
+```bash
 docker stop piazza-api
 docker rm piazza-api
 docker volume create piazza-data
@@ -336,13 +333,13 @@ docker logs piazza-api
 
 31. Check the created record in the terminal.
 
-bash```
+```bash
 curl --retry 10 --retry-all-errors --retry-delay 1 -i http://127.0.0.1/posts
 ```
 
 32. Test for persistence of Data by removing piazza-api aplication and restarting.
 
-bash```
+```bash
 docker stop piazza-api
 docker rm piazza-api
 docker run -d --name piazza-api -p 80:8000 --env-file .env \
@@ -354,20 +351,20 @@ curl --retry 10 --retry-all-errors --retry-delay 1 -i http://127.0.0.1/posts
 
 33. Inspect the volume data mount.
 
-bash```
+```bash
 docker inspect piazza-api --format '{{json .Mounts}}
 docker volume inspect piazza-data
 ```
 
 34. Give your lab user access.
 
-bash```
+```bash
 sudo usermod -aG docker "$USER"
 ```
 
 35. Create an account and a public repository in Docker Hub then return in the terminal. Sign in from the VM using a token.
 
-bash```
+```bash
 DOCKERHUB_USERNAME=your-docker-id
 PUBLISHED_IMAGE="${DOCKERHUB_USERNAME}/piazza-api:3"
 docker login --username "$DOCKERHUB_USERNAME"
@@ -375,7 +372,7 @@ docker login --username "$DOCKERHUB_USERNAME"
 
 36.Tag and push the existing image.
 
-bash```
+```bash
 docker image inspect piazza-api:3 --format '{{.Id}}'
 docker tag piazza-api:1 "$PUBLISHED_IMAGE"
 docker image inspect "$PUBLISHED_IMAGE" --format '{{.Id}}'
@@ -388,7 +385,7 @@ docker volume inspect piazza-data
 
 37.Pull the existing image.
 
-bash```
+```bash
 docker pull "$PUBLISHED_IMAGE"
 docker image inspect "$PUBLISHED_IMAGE" \
   --format '{{range .RepoDigests}}{{println .}}{{end}}'
@@ -396,9 +393,9 @@ docker image inspect "$PUBLISHED_IMAGE" \
 
 **Docker Image Reference Evidence**
 
-(../appendix/assets/milestone4.15.png)
+![Docker Evidence](../appendix/assets/milestone4.15.png)
 
-(../appendix/assets/Docker.png)
+![Docker Image Evidence](../appendix/assets/Docker.png)
 
 
 ### Kubernetes Deployment and Cleanup Instruction
