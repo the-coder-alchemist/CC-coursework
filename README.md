@@ -34,10 +34,12 @@
 ```text
 CC-coursework/
 ├── appendix/
-│   └── assets/
+│   ├── assets/
 │   │   ├── Docker.png
 │   │   ├── Milestone4.9.png
 │   │   └── Milestone5.1.png
+│   ├── docker-evidence.png
+│   └── kubernetes-evidence.png
 ├── assignment/
 │   ├── 02-application-requirements.md
 │   ├── 03-testing-and-deployment.md
@@ -393,9 +395,9 @@ docker image inspect "$PUBLISHED_IMAGE" \
 
 **Docker Image Reference Evidence**
 
-![Docker Evidence](../appendix/assets/milestone4.15.PNG)
+![Docker Evidence](../appendix/assets/milestone4.15.PNG) 
 
-![Docker Image Evidence](../appendix/assets/Docker.PNG)
+![Docker Image Evidence](../appendix/assets/Docker.PNG)  
 
 
 ### Kubernetes Deployment and Cleanup Instruction
@@ -498,22 +500,5 @@ exit
 ```
 
 Confirm the Console project picker shows the correct course project. Open **Kubernetes Engine → Clusters**, find your correct cluster by its exact name, use **⋮ → Delete** and confirm. Wait for the cluster to disappear from the list. Deleting the cluster also removes its worker node and the Deployment and Service inside it.
-
-
-Testing required
-
-
-| Method | Endpoint                      | Purpose                                             | Successful response                       |
-| ------ | ----------------------------- | --------------------------------------------------- | ----------------------------------------- |
-| POST   | `/auth/register`              | Register a user                                     | `201`, public user details                |
-| POST   | `/auth/login`                 | Authenticate a user                                 | `200`, access token and token type        |
-| POST   | `/posts`                      | Create a post                                       | `201`, created post                       |
-| GET    | `/posts`                      | Browse posts; optional `topic` and `status` filters | `200`, list of posts                      |
-| GET    | `/posts/{post_id}`            | Retrieve one post                                   | `200`, post details                       |
-| PUT    | `/posts/{post_id}/reaction`   | Set or replace the current user’s reaction          | `200`, updated reaction counts            |
-| POST   | `/posts/{post_id}/comments`   | Add a comment                                       | `201`, created comment                    |
-| GET    | `/topics/{topic}/most-active` | Retrieve the most-active live post                  | `200`, a list containing zero or one post |
-| GET    | `/health`                     | Check application health                            | `200`, health status                      |
-
 
 

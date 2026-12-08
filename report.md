@@ -64,7 +64,7 @@
 
 ### **Piazza Diagram**
 
-(../appendix/assets/piazzadiagram.PNG)
+![Diagram](../appendix/assets/piazzadiagram.PNG)  
 
 
 
