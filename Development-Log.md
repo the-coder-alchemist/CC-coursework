@@ -1,32 +1,88 @@
-## Dated Progress
-Initial Commit to created the initial folder structure for the project and the repository.
-commit: 9450d0c
-link: https://github.com/the-coder-alchemist/CC-coursework/commit/9450d0c6b76942d972b42a144aa7b26861b79baa
-date 
-commited: oct 22, 2026
+# Development Log
 
 
-first milestone to create the datamodel, schema and fastapi connection to the database with get and post for the content of the initial post and some validation for the inital post such as no white space for the title or body, expiry date can't be less that current time or topic should be in the allowed topic list. 
-commited oct 27, 2026
-link:
-commit: 
+### Commit: 9450d0c
 
-----
-run test in tests folder for validation python -m pytest
-need to set the JWT_SECRET environment variable in the terminal session before launching Uvicorn.
-on powershell
-$env:JWT_SECRET="super-secret-key-that-is-at-least-32-characters-long"
-uvicorn main:app --reload
-then do different test on http://127.0.0.1:8000/docs
-on the browser, make sure to authorice with token to be able to navigate to other functions such as post or comment for a specific user, once ready to test another user, then log out, and register or log in with another user and authorize again
-## Decisions
+Date commited: Oct 22, 2026
 
-## Problems
+Commit Message: **Initial Folder Structure Commit**
 
-## Commit Links
+Link: [Initial Folder Structure Commit](https://github.com/the-coder-alchemist/CC-coursework/commit/9450d0c6b76942d972b42a144aa7b26861b79baa/)
 
-Create development-log.md in the root of your repository. Update, commit and push it as you work, with at least one entry for each of the five milestones.
 
-Each entry should briefly record the date, work completed, a key decision or problem, related commit links, and any sources or permitted assistance used. For permitted AI assistance, identify the tool and purpose; keep prompts and outputs private.
+Initial commit that created the initial folder structure for the project and the repository including requirements.txt, markdown files and folders.
 
-The log supports your existing development evidence and carries no additional marks. It does not replace the report milestone table or Moodle declaration.
+
+### Commit: f52b4d5
+
+Date commited: Oct 27, 2026
+
+Commit Message: **First milestone for data model, schema, fastapi databse connection**
+
+Link: [First milestone](https://github.com/the-coder-alchemist/CC-coursework/commit/f52b4d56a695df553cb7831a99a0ae724fce0623/)
+
+Elapsed Period: 5 days
+
+Second commit that created the application.py, database.py, main.py, models.py and schema.py. Included are the creation of the data model, schema of the database and the fastapi connection with get and post protocol for the initial post. Validation for the initial post were also created such as no unneccesary white spaces for the title or body are allowed, expiry date can't be less than the current date or topic should be in the allowed list of topics.
+
+
+### Commit: 9de9327
+
+Date commited: Nov 4, 2026
+
+Commit Message: **3rd milestone for application testing and login/auth functionality**
+
+Link: [3rd milestone](https://github.com/the-coder-alchemist/CC-coursework/commit/9de9327d78fc96b99ea114114d599c2c4d31f6ae/)
+
+Elapsed Period: 9 days
+
+Third commit that created the conftest.py, test_auth.py, test_piazza.py, security.py, posts.py, profile.py and auth.py. pytest file allowed for the validation to be tested on a temporary database for the different required scenario for testing. Integerated the router file in the application and the user log in validation in the model and schema application.
+
+
+### Commit: 3b7af8d
+
+Date commited: Nov 23, 2026
+
+Commit Message: **Milestone 4 Docker**
+
+Link: [Milestone 4 Docker](https://github.com/the-coder-alchemist/CC-coursework/commit/3b7af8de2ded19f6bb2753398a2e57d21d259d98/)
+
+Elapsed Period: 19 days
+
+The image was built, ran on GCP VM and verified the API through the VM’s address. Published the image to Docker Hub using an explicit version tag. Recorded the version tags and image digests. Used the configuration to select the database location and JWT secret. The SQLite database was stored outside the container’s disposable filesystem for data persistence.
+
+
+### Commit: accd99d
+
+Date commited: Nov 28, 2026
+
+Commit Message: **Milestone 5 Kubernetes**
+
+Link: [Milestone 5](https://github.com/the-coder-alchemist/CC-coursework/commit/accd99d9016dbc9eb26007e9a2fe22264564c341/)
+
+Elapsed Period: 5 days
+
+Created the required yaml file for the deployment and storage of the application in a kubernetes pod. Tested the Recreate functionality that preserves the persistent data and a clean up was done at the end.
+
+
+### Commit: 
+
+Date commited: December
+
+Commit Message: **Documentation**
+
+Link: [Documentation](https://github.com/the-coder-alchemist/CC-coursework/commit/accd99d9016dbc9eb26007e9a2fe22264564c341/)
+
+Created the README, Development Log and Appendix. 
+
+
+
+
+| Date             | Commit      | Commit Message                   | URL Link                                    |
+| ---------------- | ----------- | ---------------------------------|-------------------------------------------- |
+| Oct 22, 2026     | 9450d0c     | Initial Folder Structure Commit | [Initial Folder Structure Commit](https://github.com/the-coder-alchemist/CC-coursework/commit/9450d0c6b76942d972b42a144aa7b26861b79baa/) |
+| Oct 27, 2026     | f52b4d5     | First milestone for data model, schema, fastapi databse connection |  [First milestone](https://github.com/the-coder-alchemist/CC-coursework/commit/f52b4d56a695df553cb7831a99a0ae724fce0623/) |
+| Nov 4, 2026      | 9de9327     | 3rd milestone for application testing and login/auth functionality | [3rd milestone](https://github.com/the-coder-alchemist/CC-coursework/commit/9de9327d78fc96b99ea114114d599c2c4d31f6ae/) |
+| Nov 23, 2026     | 3b7af8d     | Milestone 4 Docker              | [Milestone 4 Docker](https://github.com/the-coder-alchemist/CC-coursework/commit/3b7af8de2ded19f6bb2753398a2e57d21d259d98/) |
+| Nov 28, 2026     | accd99d     | Milestone 5 Kubernetes          | [Milestone 5](https://github.com/the-coder-alchemist/CC-coursework/commit/accd99d9016dbc9eb26007e9a2fe22264564c341/) |
+| Dec              |             | Documentation                   | [Documentattion](https://github.com/the-coder-alchemist/CC-coursework/commit/accd99d9016dbc9eb26007e9a2fe22264564c341/) |
