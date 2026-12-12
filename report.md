@@ -30,11 +30,15 @@
 
 ### Technology choices
 
-- `FastAPI` handles automatic validation, dependency injection and interactive documentation suited to a small REST API with several protected routes.
-- `SQLAlchemy` gives a clear model layer with relationships. `SQLite` needs no separate database server, which kept setup and testing simple.
+- `FastAPI` handles automatic validation, dependency injection by letting routes declare what it needs such as database session (`get_db`) and interactive documentation suited to a small REST API with several protected routes.
+- `SQLAlchemy` gives a clear model layer with relationships as each table is a python class and relationships connect to related data without hand-written SQL. 
+- `SQLite` needs no separate database server, which kept setup and testing simple.
+- `pytest` allows each test to gets a fresh temporary database, multiple test walks through the full user scenario, and datetime to test post expiry without waiting.
 - `pwdlib` hashes passwords with `Argon2`, and 30-minute HS256 tokens. The app refuses to start if `JWT_SECRET` is under 32 characters, so a weak key can't be deployed by accident.
 - `Docker` and `Kubernetes` handles the image build. The `ConfigMap` holds settings, a secret holds `JWT_SECRET`, and a `PersistentVolumeClaim` keeps the database across restarts.
-- `pytest` allows each test to gets a fresh temporary database, multiple test walks through the full user scenario, and datetime to test post expiry without waiting.
+- The database file sits on a Kubernetes persistent volume, so the data is kept even if the container restarts.
+- `Kubernetes` supplies settings and the secret key from outside the image, so the same image works anywhere.
+
 
 
 ### Trade-offs
@@ -42,8 +46,9 @@
 - post status is calculated at read time, which avoids background jobs but adds work to every read.
 - comma-separated topics are simple, but they will not query efficiently.
 - string timestamps are awkward to compare, and expires_at is checked by hand in the route rather than in the schema, so validation is split across layers.
-- SQLite on a ReadWriteOnce volume forces one replica with the `Recreate` strategy. Each deploy causes brief downtime and the service cannot scale horizontally.
-- the `PVC` protects data from pod loss but is a single copy, so a lost volume means lost data.
+- SQLite on a ReadWriteOnce volume allows one writer and the volume can only be attached to one node. 
+- `Recreate` deployment  avoids two pods opening at the same time and a pod crash would mean an outage until Kubernetes is replaced. Each deploy causes brief downtime and the service cannot scale horizontally.
+- the `PVC` protects data from pod loss but is only a single copy, so a lost volume means lost data.
 
 
 ### What I learned from implementation and testing
@@ -55,16 +60,18 @@
 ### Weaknesses identified
 
 - the service exposes plain HTTP, so passwords and tokens travel unencrypted.
+- rate limiting on logins for repeated password guesses on /auth/login. A limiter or a lockout after repeated failures would reduce brute-force risk.
 
 
 ### Improvements
 
 - add refresh tokens so the short access token doesn't force frequent re-login.
-
+- if more users will be using the app, a plan for scalability could be to increased replicas and data backup.
+- concurrency tests for simultaneous reactions can help identify data integrity problems.
 
 ### **Piazza Diagram**
 
-![Diagram](../appendix/assets/piazzadiagram.PNG)  
+![Diagram](../../appendix/assets/piazzadiagram.PNG)  
 
 
 
@@ -113,7 +120,7 @@
 
 - Tests use pytest with FastAPI TestClient, so they exercise the real routes, validation and database logic through HTTP rather than calling functions directly.
 - conftest.py sets a test-only JWT_SECRET before the app is imported and no real secret is needed.
-- fresh SQLite database is created in a temporary directory for every test, passes it to create_app() and overrides get_db with dependency_overrides. Tests cannot affect each other or the production database and the engine is disposed of afterwards.
+- fresh SQLite database is created in a temporary directory for every test, passes it to `create_app()` and overrides get_db with dependency_overrides. Tests cannot affect each other or the production database and the engine is disposed of afterwards.
 
 ### Summary of tests
 
@@ -166,17 +173,19 @@
 
 ## VM execution
 
-- once the vm is created, github repository is cloned to get the application file using the google cloud terminal.
+- once the vm is created, github repository is cloned to get the application file utilising the google cloud terminal.
 - the image was first built for piazza-api:3 and then ran and tested using curl or running a browser using the external IP address. 
+- a volume was mounted to piazza-data, so that data remain persistent.
+- docker push was ran that pushed the image to a public registry in docker hub where it is available to be pulled for replication.
 
 
 **Docker image console evidence**
 
-![Docker Evidence](../appendix/assets/milestone4.15.PNG)
+![Docker Evidence](../../CC-coursework/appendix/assets/milestone4.15.PNG)
 
 **Docker tag image evidence**
 
-![Docker Image Evidence](../appendix/assets/Docker.PNG)
+![Docker Image Evidence](../../CC-coursework/appendix/assets/Docker.PNG)
 
 
 

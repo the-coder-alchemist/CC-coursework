@@ -256,7 +256,7 @@ Create a project and a virtual machine in the google cloud environment. Take not
 gcloud config get-value project
 ```
 
-21. Replace YOUR_PROJECT_ID below with your actual project ID. Run this command in Cloud Shell.
+21. Replace YOUR_PROJECT_ID below with your actual project ID. Run this command in Cloud Shell. The zone might differ from the zone you have selected when creating the VM.
 
 ```bash
 gcloud compute ssh vm-name --zone=us-central1-a --project=YOUR_PROJECT_ID
@@ -321,7 +321,7 @@ curl --retry 10 --retry-all-errors --retry-delay 1 -i http://127.0.0.1/health
 docker inspect piazza-api --format '{{json .Mounts}}
 ```
 
-30. Create volume storage and create post in the browser using the external IP address while uvicorn is running.
+30. Create volume storage and create post in the browser using the external IP address while the API is running.
 
 ```bash
 docker stop piazza-api
@@ -358,7 +358,7 @@ docker inspect piazza-api --format '{{json .Mounts}}
 docker volume inspect piazza-data
 ```
 
-34. Give your lab user access.
+34. Give your lab user access if not yet already done.
 
 ```bash
 sudo usermod -aG docker "$USER"
@@ -395,9 +395,9 @@ docker image inspect "$PUBLISHED_IMAGE" \
 
 **Docker Image Reference Evidence**
 
-![Docker Evidence](../appendix/assets/milestone4.15.PNG) 
+![Docker Evidence](../../appendix/assets/milestone4.15.PNG) 
 
-![Docker Image Evidence](../appendix/assets/Docker.PNG)  
+![Docker Image Evidence](../../appendix/assets/Docker.PNG)  
 
 
 ### Kubernetes Deployment and Cleanup Instruction
@@ -430,7 +430,7 @@ kubectl create secret generic piazza-secrets --from-literal=JWT_SECRET="$(openss
 kubectl apply -f k8s/pvc.yaml -f k8s/configmap.yaml
 ```
 
-42. Check the deployment.
+42. Check the persistent volume storage.
 
 ```bash
 kubectl get pvc piazza-sqlite-pvc

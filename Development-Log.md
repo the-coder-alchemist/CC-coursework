@@ -85,4 +85,4 @@ Created the README, Development Log and Appendix.
 | Nov 4, 2026      | 9de9327     | 3rd milestone for application testing and login/auth functionality | [3rd milestone](https://github.com/the-coder-alchemist/CC-coursework/commit/9de9327d78fc96b99ea114114d599c2c4d31f6ae/) |  9 days  |
 | Nov 23, 2026     | 3b7af8d     | Milestone 4 Docker              | [Milestone 4 Docker](https://github.com/the-coder-alchemist/CC-coursework/commit/3b7af8de2ded19f6bb2753398a2e57d21d259d98/) |
 | Nov 28, 2026     | accd99d     | Milestone 5 Kubernetes          | [Milestone 5](https://github.com/the-coder-alchemist/CC-coursework/commit/accd99d9016dbc9eb26007e9a2fe22264564c341/) | 19 days  |
-| Dec 8, 2026      |             | Documentation                   | [Documentation](https://github.com/the-coder-alchemist/CC-coursework/commit/9e2757556b25821ebb6d3ffbf5dcf6942d9a4f72) | 10 days |
+| Dec 8, 2026      |  9e27575    | Documentation                   | [Documentation](https://github.com/the-coder-alchemist/CC-coursework/commit/9e2757556b25821ebb6d3ffbf5dcf6942d9a4f72) | 10 days |
