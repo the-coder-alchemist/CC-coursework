@@ -76,13 +76,13 @@ Link: [Documentation](https://github.com/the-coder-alchemist/CC-coursework/commi
 Created the README, Development Log and Appendix. 
 
 
-### Commit: <>
+### Commit: afc344e
 
 Date commited: December 13, 2026
 
 Commit Message: **Final Commit**
 
-Link: [Final Commit](https://github.com/the-coder-alchemist/CC-coursework/commit/9e2757556b25821ebb6d3ffbf5dcf6942d9a4f72/)
+Link: [Final Commit](https://github.com/the-coder-alchemist/CC-coursework/commit/afc344ed7545e728c7f77863aa880dbb5e110f36)
 
 Final Commit for clean up of documentation and appendix. 
 
@@ -95,4 +95,4 @@ Final Commit for clean up of documentation and appendix.
 | Nov 23, 2026     | 3b7af8d     | Milestone 4 Docker              | [Milestone 4 Docker](https://github.com/the-coder-alchemist/CC-coursework/commit/3b7af8de2ded19f6bb2753398a2e57d21d259d98/) | 19 days  |
 | Nov 28, 2026     | accd99d     | Milestone 5 Kubernetes          | [Milestone 5](https://github.com/the-coder-alchemist/CC-coursework/commit/accd99d9016dbc9eb26007e9a2fe22264564c341/) | 6 days  |
 | Dec 8, 2026      |  9e27575    | Documentation                   | [Documentation](https://github.com/the-coder-alchemist/CC-coursework/commit/9e2757556b25821ebb6d3ffbf5dcf6942d9a4f72) | 10 days |
-| Dec 13, 2026      |  <>        | Final Commit                    | [Final Commit](https://github.com/the-coder-alchemist/CC-coursework/commit/9e2757556b25821ebb6d3ffbf5dcf6942d9a4f72) | 5 days |
+| Dec 13, 2026     |  afc344e    | Final Commit                    | [Final Commit](https://github.com/the-coder-alchemist/CC-coursework/commit/afc344ed7545e728c7f77863aa880dbb5e110f36) | 5 days |
